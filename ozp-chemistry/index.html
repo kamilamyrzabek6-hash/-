@@ -60,6 +60,7 @@ h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:bal
 .opt.ok .k span,.opt.bad .k span{display:none}
 .exp{margin-top:16px;padding:14px 16px;border-radius:6px;background:var(--card);border-left:4px solid var(--blue);animation:in .25s ease}
 .exp h3{margin:0 0 4px;font-size:16px}
+.exp .ref{margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line,#ccc);font-size:14px;opacity:.85}
 .exp.g h3{color:var(--ok)}.exp.r h3{color:var(--bad)}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -145,7 +146,7 @@ function build(key, srcList, title, sub) {
   if (key === 'mix') list = list.slice(0, 40);
   S = { key, title, sub: !!sub, i: 0, items: list.map(r => {
     const order = shuffle([0, 1, 2, 3]);
-    return { q: r[0], src: r, opts: order.map(k => r[1][k]), correct: order.indexOf(0), exp: r[2], pick: null };
+    return { q: r[0], src: r, opts: order.map(k => r[1][k]), correct: order.indexOf(0), exp: r[2], ref: r[3], pick: null };
   }) };
   show('quiz'); render();
 }
@@ -184,7 +185,7 @@ function render() {
   let exp = '';
   if (done) {
     const g = it.pick === it.correct;
-    exp = `<div class="exp ${g ? 'g' : 'r'}"><h3>${g ? 'Дұрыс!' : 'Қате. Дұрыс жауабы: ' + esc(it.opts[it.correct])}</h3>${esc(it.exp)}</div>`;
+    exp = `<div class="exp ${g ? 'g' : 'r'}"><h3>${g ? 'Дұрыс!' : 'Қате. Дұрыс жауабы: ' + esc(it.opts[it.correct])}</h3>${esc(it.exp)}${it.ref ? `<p class="ref">📖 ${esc(it.ref)}</p>` : ''}</div>`;
   }
   $('card').innerHTML = `<div class="qn">${S.i + 1}-сұрақ / ${st.t}</div><p class="qt">${esc(it.q)}</p><div class="opts">${opts}</div>${exp}`;
   $('prev').disabled = S.i === 0;
