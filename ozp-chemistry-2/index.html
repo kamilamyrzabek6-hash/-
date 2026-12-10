@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Химия ОЗП тест — 2-жинақ</title>
+<meta name="claude:search" content="Химиядан ОЗП-ға дайындық тест тренажері: 2-жинақ, 9 нұсқа, әр сұрақта 4 жауап. Жауап белгілеген соң дұрыс жауап пен түсіндірме бірден шығады, нұсқаны қайта-қайта тапсыруға, қателерді қайталауға болады. Нұсқалар периодтық кестенің ұяшықтары сияқты безендірілген.">
+<style>
+/* VOICE: тыныш, сенімді жаттықтырушы — емтихан алдындағы түн, артық ештеңе жоқ.
+   IDEA: периодтық кесте — әр нұсқа элемент ұяшығы сияқты (нөмірі, «таңбасы», рекорды).
+   PICTURE: тест карточкасының өзі; басты бетте ұяшықтар торы.
+   COLOUR/TYPE: ақ фон, сия #10131a, пруссия көгі #0b4f8a, кармин #c1121f қате үшін; Literata + Hanken Grotesk.
+   LAYOUT: бір бағана, 760px, телефонда толық ен; түймелер 48px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mut:light-dark(#5b6170,#9aa1b2);
+--line:light-dark(#dfe2e8,#2a2f3a);--card:light-dark(#f5f6f8,#171b23);
+--blue:light-dark(#0b4f8a,#6fb0ef);--blueBg:light-dark(#e6eef7,#132639);
+--ok:light-dark(#0b6b3a,#5fd394);--okBg:light-dark(#e3f4ea,#12291d);
+--bad:light-dark(#c1121f,#ff7a83);--badBg:light-dark(#fbe7e8,#33161a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.serif{font-family:Literata,Georgia,serif;font-weight:600}
+.wrap{max-width:780px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px) 80px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.lead{color:var(--mut);margin:0 0 26px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;border:2px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--card);min-height:138px;transition:border-color .15s,transform .15s}
+.tile:hover,.tile:focus-visible{border-color:var(--blue);transform:translateY(-2px)}
+.tile:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tile .no{font-size:14px;color:var(--mut)}
+.tile .sym{font-family:Literata,Georgia,serif;font-size:40px;font-weight:600;line-height:1.1;color:var(--blue)}
+.tile .nm{font-size:15px;font-weight:600}
+.tile .st{font-size:13px;color:var(--mut);margin-top:auto}
+.tile.mix{background:var(--blue);border-color:var(--blue);color:#fff}
+.tile.mix .sym,.tile.mix .no,.tile.mix .st{color:#fff}
+.tips{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;color:var(--mut);font-size:15px}
+.tips b{color:var(--ink)}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.btn{all:unset;cursor:pointer;min-height:46px;padding:0 18px;border-radius:6px;border:2px solid var(--line);display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:16px;background:var(--bg)}
+.btn:hover{border-color:var(--blue)}.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn[disabled]{opacity:.4;cursor:default}
+.vt{font-size:clamp(24px,4vw,30px);margin:0;flex:1}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:4px 0 6px}
+.prog i{display:block;height:100%;background:var(--blue);transition:width .25s}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:16px;gap:10px;flex-wrap:wrap}
+.meta b{color:var(--ink)}
+.card{border:2px solid var(--line);border-radius:8px;padding:clamp(16px,3vw,26px)}
+.qn{font-size:14px;color:var(--mut);margin-bottom:6px}
+.qt{font-size:clamp(19px,2.6vw,22px);line-height:1.4;margin:0 0 18px;font-family:Literata,Georgia,serif;font-weight:500}
+.opts{display:grid;gap:10px}
+.opt{all:unset;cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:2px solid var(--line);border-radius:6px;min-height:24px;line-height:1.4}
+.opt:hover:not(.lock){border-color:var(--blue);background:var(--blueBg)}
+.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--mut)}
+.opt.lock{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okBg)}.opt.ok .k{color:var(--ok);background:var(--ok);border-color:var(--ok)}.opt.ok .k::after{content:"✓";color:var(--bg)}
+.opt.bad{border-color:var(--bad);background:var(--badBg)}.opt.bad .k{color:var(--bad);background:var(--bad);border-color:var(--bad)}.opt.bad .k::after{content:"✕";color:var(--bg)}
+.opt.ok .k span,.opt.bad .k span{display:none}
+.exp{margin-top:16px;padding:14px 16px;border-radius:6px;background:var(--card);border-left:4px solid var(--blue);animation:in .25s ease}
+.exp h3{margin:0 0 4px;font-size:16px}
+.exp .ref{margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line,#ccc);font-size:14px;opacity:.85}
+.exp.g h3{color:var(--ok)}.exp.r h3{color:var(--bad)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.dot{all:unset;cursor:pointer;width:34px;height:34px;border-radius:4px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--mut)}
+.dot.cur{border-color:var(--blue);color:var(--blue);border-width:2.5px}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.dot.bad{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+.res{text-align:center;padding:10px 0}
+.big{font-family:Literata,Georgia,serif;font-size:clamp(56px,12vw,88px);line-height:1;color:var(--blue);margin:10px 0}
+.res p{color:var(--mut);margin:6px 0 22px}
+.res .bar{justify-content:center}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mut);cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--blue)}
+.hide{display:none!important}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="wrap">
+ <div id="nojs" style="margin:12px 0;padding:12px 14px;border:2px solid #d33;border-radius:8px;background:#fff3f3;color:#900;font-size:15px">⚠️ Тест ашылмай тұр: файлды мессенджердің ішінде емес, <b>браузерде</b> (Chrome, Safari) ашыңыз. Телефонда: файлды жүктеп алып → «Ашу» → Chrome таңдаңыз.</div>
+ <section id="home">
+  <h1>Химия ОЗП: 2-жинақ (I–IX нұсқа)</h1>
+  <p class="lead">Нұсқаны таңдап, тест тапсырыңыз. Әр жауаптан кейін дұрыс жауап пен түсіндірме бірден шығады. Жауаптардың реті әр жолы ауысады, сондықтан жаттап алу емес, түсіну керек болады.</p>
+  <label class="chk"><input type="checkbox" id="shufQ"> Сұрақтардың ретін де араластыру</label>
+  <div class="grid" id="tiles" style="margin-top:16px"></div>
+  <div class="tips"><b>Кеңес:</b> алдымен әр нұсқаны бір рет тапсырып шығыңыз, сосын «Қателерді қайталау» батырмасымен тек қате жауап берген сұрақтарды пысықтаңыз. Пернетақтада 1–4 сандары жауап таңдайды, → келесі сұраққа өтеді.<br><br>Ескерту: сұрақтар емтихан тапсырғандардың есінде қалған нұсқаларынан жиналған. Жауаптар қағаздағы белгіленген кілт бойынша, есептері қайта тексерілген. Күмәнді жерлері түсіндірмеде көрсетілген. 8-нұсқада 10, 11, 17-сұрақтар, 9-нұсқада 1–6-сұрақтар фотода жоқ болғандықтан енгізілмеді.</div>
+ </section>
+
+ <section id="quiz" class="hide">
+  <div class="bar"><button class="btn" id="back">← Нұсқалар</button><h2 class="vt" id="vt"></h2></div>
+  <div class="prog"><i id="pg"></i></div>
+  <div class="meta"><span>Жауап берілді: <b id="mA">0</b> / <b id="mT">0</b></span><span>Дұрыс: <b id="mC">0</b> · Қате: <b id="mW">0</b></span></div>
+  <div class="card" id="card"></div>
+  <div class="nav"><button class="btn" id="prev">← Алдыңғы</button><button class="btn pri" id="next">Келесі →</button></div>
+  <div class="dots" id="dots"></div>
+ </section>
+
+ <section id="result" class="hide">
+  <div class="card res">
+   <h2 class="serif" id="rT" style="margin:0"></h2>
+   <div class="big" id="rS"></div>
+   <p id="rP"></p>
+   <div class="bar">
+    <button class="btn pri" id="again">↻ Қайта тапсыру</button>
+    <button class="btn" id="wrongs">Қателерді қайталау</button>
+    <button class="btn" id="home2">Нұсқалар</button>
+   </div>
+  </div>
+ </section>
+</div>
+<script src="data.js"></script>
+<script>
+{
+const V = window.VARIANTS || [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const SYM = ['Na','Mg','Al','Si','P','S','Cl','Ar','K'];
+let best = {};
+try { best = JSON.parse(localStorage.getItem('ozp2-best') || '{}'); } catch (e) {}
+const saveBest = () => { try { localStorage.setItem('ozp2-best', JSON.stringify(best)); } catch (e) {} };
+try { $('shufQ').checked = localStorage.getItem('ozp-shuf') === '1'; } catch (e) {}
+$('shufQ').addEventListener('change', e => { try { localStorage.setItem('ozp-shuf', e.target.checked ? '1' : '0'); } catch (x) {} });
+
+let S = null; // {key,title,items:[{q,opts,correct,exp,pick}],i}
+
+function tiles() {
+  const total = V.reduce((s, v) => s + v.q.length, 0);
+  const t = V.map((v, i) => {
+    const b = best['v' + (i + 1)];
+    return `<button class="tile" data-k="v${i + 1}"><span class="no">${i + 1}</span><span class="sym">${SYM[i] || 'X'}</span><span class="nm">${esc(v.n)}</span><span class="st">${v.q.length} сұрақ${b != null ? ' · рекорд ' + b + '%' : ''}</span></button>`;
+  });
+  const bm = best.mix;
+  t.push(`<button class="tile mix" data-k="mix"><span class="no">∑</span><span class="sym">Mix</span><span class="nm">Аралас 40 сұрақ</span><span class="st">барлығы ${total} сұрақтан${bm != null ? ' · рекорд ' + bm + '%' : ''}</span></button>`);
+  $('tiles').innerHTML = t.join('');
+}
+
+function build(key, srcList, title, sub) {
+  let list = srcList;
+  if (key === 'mix' || $('shufQ').checked) list = shuffle(list);
+  if (key === 'mix') list = list.slice(0, 40);
+  S = { key, title, sub: !!sub, i: 0, items: list.map(r => {
+    const order = shuffle([0, 1, 2, 3]);
+    return { q: r[0], src: r, opts: order.map(k => r[1][k]), correct: order.indexOf(0), exp: r[2], ref: r[3], pick: null };
+  }) };
+  show('quiz'); render();
+}
+
+function start(key) {
+  if (key === 'mix') return build('mix', [].concat(...V.map(v => v.q)), 'Аралас тест');
+  const i = +key.slice(1) - 1;
+  if (!V[i]) return show('home');
+  build(key, V[i].q, V[i].n);
+}
+
+function show(id) {
+  for (const s of ['home', 'quiz', 'result']) $(s).classList.toggle('hide', s !== id);
+  if (id === 'home') tiles();
+  window.scrollTo(0, 0);
+}
+
+function stats() {
+  const a = S.items.filter(x => x.pick !== null);
+  const c = a.filter(x => x.pick === x.correct).length;
+  return { a: a.length, c, w: a.length - c, t: S.items.length };
+}
+
+function render() {
+  const it = S.items[S.i], st = stats();
+  $('vt').textContent = S.title;
+  $('mA').textContent = st.a; $('mT').textContent = st.t; $('mC').textContent = st.c; $('mW').textContent = st.w;
+  $('pg').style.width = (st.a / st.t * 100) + '%';
+  const done = it.pick !== null;
+  const opts = it.opts.map((o, k) => {
+    let cls = 'opt' + (done ? ' lock' : '');
+    if (done && k === it.correct) cls += ' ok';
+    else if (done && k === it.pick) cls += ' bad';
+    return `<button class="${cls}" data-o="${k}"${done ? ' tabindex="-1"' : ''}><span class="k"><span>${'ABCD'[k]}</span></span><span>${esc(o)}</span></button>`;
+  }).join('');
+  let exp = '';
+  if (done) {
+    const g = it.pick === it.correct;
+    exp = `<div class="exp ${g ? 'g' : 'r'}"><h3>${g ? 'Дұрыс!' : 'Қате. Дұрыс жауабы: ' + esc(it.opts[it.correct])}</h3>${esc(it.exp)}${it.ref ? `<p class="ref">📖 ${esc(it.ref)}</p>` : ''}</div>`;
+  }
+  $('card').innerHTML = `<div class="qn">${S.i + 1}-сұрақ / ${st.t}</div><p class="qt">${esc(it.q)}</p><div class="opts">${opts}</div>${exp}`;
+  $('prev').disabled = S.i === 0;
+  $('next').textContent = S.i === st.t - 1 ? 'Нәтиже →' : 'Келесі →';
+  $('dots').innerHTML = S.items.map((x, k) => {
+    let c = 'dot';
+    if (x.pick !== null) c += x.pick === x.correct ? ' ok' : ' bad';
+    if (k === S.i) c += ' cur';
+    return `<button class="${c}" data-d="${k}" aria-label="${k + 1}-сұрақ">${k + 1}</button>`;
+  }).join('');
+}
+
+function pick(k) {
+  const it = S.items[S.i];
+  if (it.pick !== null || k < 0 || k > 3) return;
+  it.pick = k; render();
+  { const ex = $('card').querySelector('.exp'); if (ex && ex.scrollIntoView) ex.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+}
+
+function go(d) {
+  const n = S.i + d;
+  if (n < 0) return;
+  if (n >= S.items.length) return finish();
+  S.i = n; render(); $('card').scrollIntoView({ block: 'nearest' });
+}
+
+function finish() {
+  const st = stats();
+  const pct = Math.round(st.c / st.t * 100);
+  if (!S.sub) {
+    if (st.a === st.t && (best[S.key] == null || pct > best[S.key])) { best[S.key] = pct; saveBest(); }
+  }
+  $('rT').textContent = S.title;
+  $('rS').textContent = pct + '%';
+  const skipped = st.t - st.a;
+  $('rP').textContent = `${st.t} сұрақтың ${st.c}-і дұрыс, ${st.w}-і қате` + (skipped ? `, ${skipped}-і жауапсыз қалды` : '') + '. ' + (pct >= 85 ? 'Керемет, дайынсыз!' : pct >= 60 ? 'Жақсы! Қателерді тағы бір қайталаңыз.' : 'Қателерді қайталап, нұсқаны тағы тапсырып көріңіз.');
+  $('wrongs').disabled = st.w + skipped === 0;
+  show('result');
+}
+
+const setHash = h => { try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (x) {} };
+$('tiles').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { setHash(b.dataset.k); start(b.dataset.k); window.scrollTo(0, 0); } });
+$('card').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (b) pick(+b.dataset.o); });
+$('dots').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) { S.i = +b.dataset.d; render(); } });
+$('prev').addEventListener('click', () => go(-1));
+$('next').addEventListener('click', () => go(1));
+$('back').addEventListener('click', () => { setHash(''); show('home'); });
+$('home2').addEventListener('click', () => { setHash(''); show('home'); });
+$('again').addEventListener('click', () => start(S.key));
+$('wrongs').addEventListener('click', () => {
+  const w = S.items.filter(x => x.pick !== x.correct).map(x => x.src);
+  if (w.length) build(S.key, w, S.title.replace(/ — қателер$/, '') + ' — қателер', true);
+});
+document.addEventListener('keydown', e => {
+  if ($('quiz').classList.contains('hide') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key >= '1' && e.key <= '4') pick(+e.key - 1);
+  else if (e.key === 'ArrowRight') go(1);
+  else if (e.key === 'ArrowLeft') go(-1);
+});
+function route() {
+  let h = ''; try { h = location.hash.slice(1); } catch (x) {}
+  if (/^v[1-9]$/.test(h) || h === 'mix') start(h); else show('home');
+}
+window.addEventListener('hashchange', route);
+route();
+const nj = document.getElementById('nojs'); if (nj) nj.remove();
+}
+</script>
+</body>
+</html>
