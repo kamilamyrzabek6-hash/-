@@ -83,6 +83,7 @@ h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:bal
 </head>
 <body>
 <div class="wrap">
+ <div id="nojs" style="margin:12px 0;padding:12px 14px;border:2px solid #d33;border-radius:8px;background:#fff3f3;color:#900;font-size:15px">⚠️ Тест ашылмай тұр: файлды мессенджердің ішінде емес, <b>браузерде</b> (Chrome, Safari) ашыңыз. Телефонда: файлды жүктеп алып → «Ашу» → Chrome таңдаңыз.</div>
  <section id="home">
   <h1>Химия ОЗП: нұсқалар бойынша тест</h1>
   <p class="lead">Нұсқаны таңдап, тест тапсырыңыз. Әр жауаптан кейін дұрыс жауап пен түсіндірме бірден шығады. Жауаптардың реті әр жолы ауысады, сондықтан жаттап алу емес, түсіну керек болады.</p>
@@ -474,7 +475,7 @@ function build(key, srcList, title, sub) {
 }
 
 function start(key) {
-  if (key === 'mix') return build('mix', V.flatMap(v => v.q), 'Аралас тест');
+  if (key === 'mix') return build('mix', [].concat(...V.map(v => v.q)), 'Аралас тест');
   const i = +key.slice(1) - 1;
   if (!V[i]) return show('home');
   build(key, V[i].q, V[i].n);
@@ -524,7 +525,7 @@ function pick(k) {
   const it = S.items[S.i];
   if (it.pick !== null || k < 0 || k > 3) return;
   it.pick = k; render();
-  $('card').querySelector('.exp')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  { const ex = $('card').querySelector('.exp'); if (ex && ex.scrollIntoView) ex.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
 }
 
 function go(d) {
@@ -548,13 +549,14 @@ function finish() {
   show('result');
 }
 
-$('tiles').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) location.hash = b.dataset.k; });
+const setHash = h => { try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (x) {} };
+$('tiles').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { setHash(b.dataset.k); start(b.dataset.k); window.scrollTo(0, 0); } });
 $('card').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (b) pick(+b.dataset.o); });
 $('dots').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) { S.i = +b.dataset.d; render(); } });
 $('prev').addEventListener('click', () => go(-1));
 $('next').addEventListener('click', () => go(1));
-$('back').addEventListener('click', () => { location.hash = ''; show('home'); });
-$('home2').addEventListener('click', () => { location.hash = ''; show('home'); });
+$('back').addEventListener('click', () => { setHash(''); show('home'); });
+$('home2').addEventListener('click', () => { setHash(''); show('home'); });
 $('again').addEventListener('click', () => start(S.key));
 $('wrongs').addEventListener('click', () => {
   const w = S.items.filter(x => x.pick !== x.correct).map(x => x.src);
@@ -567,11 +569,12 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft') go(-1);
 });
 function route() {
-  const h = location.hash.slice(1);
+  let h = ''; try { h = location.hash.slice(1); } catch (x) {}
   if (/^v[1-9]$/.test(h) || h === 'mix') start(h); else show('home');
 }
 window.addEventListener('hashchange', route);
 route();
+const nj = document.getElementById('nojs'); if (nj) nj.remove();
 }
 </script>
 </body>
